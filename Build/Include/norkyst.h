@@ -50,7 +50,7 @@
 # define CRAIG_BANNER      /* Craig and Banner wave breaking surface flux */
 # define CANUTO_A          /* Canuto A-stability function formulation */
 # define CHARNOK           /* Charnok surface roughness from wind stress */
-# define K_C4ADVECTION
+# undef  K_C4ADVECTION
 #endif
 
 /* ATMOSPHERIC FORCING */
