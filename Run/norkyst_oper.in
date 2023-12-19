@@ -331,9 +331,9 @@ LtracerSponge == T T                            ! temperature, salinity, inert
 ! fix, the vertical mixing values inferred from ocean observations are
 ! rarely higher than this upper limit value.
 
-   AKT_LIMIT == 1.0d-1 1.0d-1                   ! m2/s
+   AKT_LIMIT == 5.0d0 5.0d0                   ! m2/s
 
-   AKV_LIMIT == 1.0d-1                          ! m2/s
+   AKV_LIMIT == 5.0d0                          ! m2/s
 
 ! Turbulent closure parameters.
 
