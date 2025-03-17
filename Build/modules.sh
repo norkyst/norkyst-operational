@@ -1,2 +1,2 @@
-module load buildenv-intel/2018.u1-bare
-module load netCDF/4.3.2-HDF5-1.8.12-nsc1-intel-2018.u1-bare
+module load buildenv-intel/2023a-eb
+module load netCDF-HDF5-utils/4.9.2-1.12.2-hpc1-intel-2023a-eb
