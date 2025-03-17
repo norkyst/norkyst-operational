@@ -51,8 +51,8 @@
 #
 
 ifdef USE_NETCDF4
-    NETCDF_INCDIR ?= /software/sse2/tetralith_el9/manual/hdf5_netcdf-c-fortran/hdf5-1.12.2_netcdf-4.9.2/nsc1-intel-2023a-eb/include
-    NETCDF_LIBDIR ?= /software/sse2/tetralith_el9/manual/hdf5_netcdf-c-fortran/hdf5-1.12.2_netcdf-4.9.2/nsc1-intel-2023a-eb/lib
+    NETCDF_INCDIR ?= /software/sse/manual/netcdf/4.3.2/include
+    NETCDF_LIBDIR ?= /software/sse/manual/netcdf/4.3.2/lib
              LIBS := -L$(NETCDF_LIBDIR) -lnetcdff -lnetcdf
 else
     NETCDF_INCDIR ?= /software/sse/manual/netcdf/4.3.2/include
@@ -89,7 +89,7 @@ ifdef USE_DEBUG
            CFLAGS += -g
          CXXFLAGS += -g
 else
-           FFLAGS += -ip -O3 
+           FFLAGS += -O3 
 #           FFLAGS += -ip -O3 -g
            CFLAGS += -O3
          CXXFLAGS += -O3
