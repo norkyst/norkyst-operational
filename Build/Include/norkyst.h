@@ -18,6 +18,7 @@
 #define HDF5               /* create NetCDF-4/HDF5 format files */
 #define NO_LBC_ATT         /* not check NLM_LBC global attribute on restart */
 #define CURVGRID           /* define if using  curvilinear coordinate grid*/
+#undef  AVERAGES           /* output average files */
 
 /* BASICS */
 #define MASKING             /* define if there is land in the domain */
