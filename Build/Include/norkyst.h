@@ -94,3 +94,9 @@
 # define ANA_INITIAL
 #endif
 
+/* Use radiation forcing explicitly from atm model forcing*/
+#ifdef EXPLICIT_ATMRADIATION
+# undef ANA_SRFLUX
+# undef LONGWAVE
+# define LONGWAVE_OUT
+#endif
