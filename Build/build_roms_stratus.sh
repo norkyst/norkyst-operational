@@ -156,6 +156,7 @@ export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DGLS_MIXING"
 #export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DBOUNDARY_ALLREDUCE"
 #export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DPARALLEL_IO"
 #export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DNO_WRITE_GRID"
+#export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DEXPLICIT_ATMRADIATION"
 
 
 #--------------------------------------------------------------------------
