@@ -39,7 +39,7 @@
 #define MIX_GEO_TS         /* mixing on geopotential (constant Z) surfaces */
 #define MIX_S_UV           /* mixing on model surfaces */
 
-#define RI_SPLINES         /* conservative, parabolic splines reconstruction */
+#undef RI_SPLINES         /* conservative, parabolic splines reconstruction */
 #undef SPLINES_VVISC      /* splines reconstruction of vertical viscosity */
 #undef SPLINES_VDIFF      /* splines reconstruction of vertical diffusion */
 
