@@ -1,0 +1,4 @@
+module use /modules/MET/rhel8/user-modules/ /modules/MET/rhel8/IT-modules
+module add compiler/Intel2022
+module add IB-R8-A/UCX1.17/netcdf/4.6.1-IB-ucx1.17-i22-2024
+module add IB-R8-A/UCX1.17/openmpi/5.0.5-IB-ucx1.17-i22-2024
