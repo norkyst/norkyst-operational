@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+
+  <dimension name="Y"  orgName="eta_rho" />
+  <dimension name="X"  orgName="xi_rho" />
+  <dimension name="time"  orgName="ocean_time" />
+
+
+  <variable name="lat" orgName="lat_rho">
+  </variable>
+  <variable name="lon" orgName="lon_rho">
+  </variable> 
+  <variable name="depth">
+    <attribute name="axis" value="Z" type="string" />
+    <attribute name="standard_name" value="depth" type="string" />
+  </variable>
+    <variable name="X" orgName="xi_rho">
+    <attribute name="axis" value="X" type="string" />
+    <attribute name="standard_name" value="projection_x_coordinate" type="string" />
+  </variable>
+  <variable name="Y" orgName="eta_rho">
+    <attribute name="axis" value="Y" type="string" />
+    <attribute name="standard_name" value="projection_y_coordinate" type="string" />
+  </variable>
+   <variable name="time" orgName="ocean_time">
+    <attribute name="axis" value="T" type="string" />
+    <attribute name="standard_name" value="time" type="string" />
+  </variable>  
+<!-- h -->
+<variable orgName="mask_rho" name="sea_mask" type="byte">
+       <attribute name="coordinates" value = "lon lat" />
+       <attribute name="grid_mapping" value="projection_stere" />
+       <attribute name="coverage_content_type" value="referenceInformation" />
+</variable>
+<variable name="h" type="float">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="long_name" type="string" value="sea floor depth below sea level at rest"/>
+<attribute name="standard_name" type="string" value="sea_floor_depth_below_geopotential_datum"/>
+<attribute name="coverage_content_type" value="referenceInformation" />
+</variable>
+<!-- zeta -->
+<variable name="zeta" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.01" type="float" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="long_name" type="string" value="free surface elevation with respect to sea level at rest"/>
+<attribute name="standard_name" type="string" value="sea_surface_height_above_geopotential_datum"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- salt -->
+<variable orgName="salt" name="salinity" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="30" type="float" />
+<attribute name="scale_factor" value="0.001" type="float" />
+<attribute name="long_name" type="string" value="Sea water salinity"/>
+<attribute name="standard_name" type="string" value="sea_water_salinity"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- temp -->
+<variable orgName="temp" name="temperature" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="10" type="float" />
+<attribute name="scale_factor" value="0.001" type="float" />
+<attribute name="long_name" type="string" value="Sea water potential temperature"/>
+<attribute name="standard_name" type="string" value="sea_water_potential_temperature"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- AKs -->
+<variable name="ln_AKs" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.001" type="float" />
+<attribute name="standard_name" type="string" value="ln_ocean_vertical_salt_diffusivity"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<variable orgName="Uwind" name="Uwind_eastward" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.01" type="float" />
+<attribute name="long_name" type="string" value="surface eastward velocity"/>
+<attribute name="standard_name" type="string" value="eastward_wind"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- v -->
+<variable orgName="Vwind" name="Vwind_northward" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.01" type="float" />
+<attribute name="long_name" type="string" value="surface wind northward velocity"/>
+<attribute name="standard_name" type="string" value="northward_wind"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- u -->
+<variable orgName="u" name="u_eastward" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.001" type="float" />
+<attribute name="long_name" type="string" value="Sea water eastward velocity"/>
+<attribute name="standard_name" type="string" value="sea_water_eastward_velocity"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+<!-- v -->
+<variable orgName="v" name="v_northward" type="short">
+<attribute name="grid_mapping" value="projection_stere" />
+<attribute name="coordinates" type="string" value="lon lat"/>
+<attribute name="_FillValue" value="-32767" type="short" />
+<attribute name="add_offset" value="0" type="float" />
+<attribute name="scale_factor" value="0.001" type="float" />
+<attribute name="long_name" type="string" value="Sea water northward velocity"/>
+<attribute name="standard_name" type="string" value="sea_water_northward_velocity"/>
+<attribute name="coverage_content_type" value="modelResult" />
+</variable>
+
+
+</netcdf>

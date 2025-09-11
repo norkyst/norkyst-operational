@@ -1,0 +1,79 @@
+models:
+  # Specific attributes for the Norkyst_v3 main model
+  norkystv3:
+    title: "Norkyst-800m - ROMS, Norkyst-800m ocean hindcast, TIMESTART - TIMEEND" 
+    summary: "Norkyst-800m (Norwegian Coast 800m horizontal resolution) is a numerical, high-resolution, ocean modelling system based on the ROMS model. It has the potential to provide environmental information for all coastal areas in Norway as input to applications regarding oil spills, drift of floating objects (man-over-board), spread of harmful algae and salmon lice etc. See also http://myroms.org" 
+    title_no: "Hindcast prognoser fra havmodellen Norkyst-800m, TIMESTART - TIMEEND" 
+    summary_no: "NorKyst-800m (Norske kystområder med 800m horisontal oppløsning) er et numerisk høyoppløslig, havmodellerings-system basert på ROMS modellen. Den har potensialet til å produsere miljø-relatert informasjon som dekker alle kystområder i Norge for bruk som driverdata i applikasjoner for overvåkning av oljeutslipp, drift av flytende objekter (mann overbord), spredning av skadelige alger og lakselus osv. Se også http://myroms.org"
+  # 
+  # Specific attributes for the two-waynested Norkyst child domain
+  norkystv3_nested_child:    
+    title: "Norkyst - ROMS, 160m +FORECASTLENGTH hours ocean forecast, FINEDOMAIN, TIMESTART - TIMEEND" 
+    summary: "Norkyst-160m (Norwegian Coast 160m horizontal resolution) is a numerical, high-resolution, ocean modelling system based on the ROMS model. It has the potential to provide environmental information for all coastal areas in Norway as input to applications regarding oil spills, drift of floating objects (man-over-board), spread of harmful algae and salmon lice etc. Detailed forecast for FINEDOMAIN twoway nested into the main domain. See also http://myroms.org" 
+    title_no: "+FORECASTLENGTH timers prognoser fra havmodellen Norkyst-160m, TIMESTART - TIMEEND" 
+    summary_no: "NorKyst-160m (Norske kystområder med 160m horisontal oppløsning) er et numerisk høyoppløslig, havmodellerings-system basert på ROMS modellen. Den har potensialet til å produsere miljø-relatert informasjon som dekker alle kystområder i Norge for bruk som driverdata i applikasjoner for overvåkning av oljeutslipp, drift av flytende objekter (mann overbord), spredning av skadelige alger og lakselus osv. Detaljert varsel for FINEDOMAIN som er toveisnøstet inn i hoved modelldomenet. Se også http://myroms.org"
+  #
+  # Specific attributes for the two-waynested Norkyst parent domain
+  norkystv3_nested_parent:
+    title: "Norkyst-800m - ROMS, Norkyst-800m +FORECASTLENGTH hours ocean forecast, TIMESTART - TIMEEND" 
+    summary: "Norkyst-800m (Norwegian Coast 800m horizontal resolution) is a numerical, high-resolution, ocean modelling system based on the ROMS model. It has the potential to provide environmental information for all coastal areas in Norway as input to applications regarding oil spills, drift of floating objects (man-over-board), spread of harmful algae and salmon lice etc. Member containing detailed forecast for FINEDOMAIN twoway nested into the main domain. See also http://myroms.org" 
+    title_no: "+FORECASTLENGTH timers prognoser fra havmodellen Norkyst-800m, TIMESTART - TIMEEND" 
+    summary_no: "Norkyst-800m (Norske kystområder med 800m horisontal oppløsning) er et numerisk høyoppløslig, havmodellerings-system basert på ROMS modellen. Den har potensialet til å produsere miljø-relatert informasjon som dekker alle kystområder i Norge for bruk som driverdata i applikasjoner for overvåkning av oljeutslipp, drift av flytende objekter (mann overbord), spredning av skadelige alger og lakselus osv. Medlemmet inneholder detaljert varsel for FINEDOMAIN som er toveisnøstet inn i hoved modelldomenet. Se også http://myroms.org"
+  #
+  # Specific attributes for the Barents model
+  barents:
+    title: "Barents-2.5km EPS +FORECASTLENGTH hours ocean and seaice forcast, TIMESTART - TIMEEND"
+    summary: "Barents-2.5 is a coupled ocean and sea ice ensemble prediction model. It is MET Norway’s main forecasting model for ocean currents and sea ice in the Barents Sea and around Svalbard. Previous analysis as well as the latest forecast are available on https://thredds.met.no/thredds/fou-hi/barents25.html. The model is based on the METROMS (https://github.com/metno/metroms) framework which implements the coupling between the ocean component (ROMS) and the sea ice component (CICE)."
+    title_no: "Barents-2.5km EPS +FORECASTLENGTH timer hav og sjøis prognose, TIMESTART - TIMEEND"
+    summary_no: "Barents-2.5 er en koblet hav og sjøis ensemble modell. Det er METs hoved prognose modell for havstrømmer og sjøis i Barents havet og i områdene rundt Svalbard. Tidligere analyser og nye prognoser er tilgjengelige på https://thredds.met.no/thredds/fou-hi/barents25.html. Modellen er basert på METROMS (https://github.com/metno/metroms), som implementerer en kopling mellom hav-komponenten (ROMS) og sjøis komponenten (CICE)."
+  # # Specific attributes for the Norkyst main model
+  norshelf:
+    title: "Norkyst-2400m - ROMS, Norkyst-2400m ocean hindcast" 
+    summary: "Norkyst-2400m (Norwegian Coast 2400m horizontal resolution) is a numerical, high-resolution, ocean modelling system based on the ROMS model. It has the potential to provide environmental information for all coastal areas in Norway as input to applications regarding oil spills, drift of floating objects (man-over-board), spread of harmful algae and salmon lice etc. See also http://myroms.org" 
+    title_no: "Hindcast prognoser fra havmodellen Norkyst-2400m" 
+    summary_no: "NorKyst-2400m (Norske kystområder med 2400m horisontal oppløsning) er et numerisk høyoppløslig, havmodellerings-system basert på ROMS modellen. Den har potensialet til å produsere miljø-relatert informasjon som dekker alle kystområder i Norge for bruk som driverdata i applikasjoner for overvåkning av oljeutslipp, drift av flytende objekter (mann overbord), spredning av skadelige alger og lakselus osv. Se også http://myroms.org"
+  # 
+    # 
+  # Specific attributes for the Norkyst_v2 model
+  norkystv2:
+    title: TITLEEN
+    summary: 'The NorKyst-800m ocean model is a numerical, high-resolution (800m in the horizontal), ocean modelling system based on the ROMS model. It provides environmental information for all coastal areas in Norway, and is used within oil spill management, monitoring and prediction of the drift of floating objects (man-over-board), spread of harmful algae and salmon lice et cetera. See also http://myroms.org'
+    title_no: TITLENO
+    summary_no: 'NorKyst-800m (Norske kystområder med 800m horisontal oppløsning) er et numerisk høyoppløselig, havmodelleringssystem basert på ROMS-modellen. Den produserer miljø-relatert informasjon som dekker alle kystområder i Norge for bruk som driverdata i applikasjoner for overvåkning av oljeutslipp, drift av flytende objekter (mann overbord), spredning av skadelige alger og lakselus, med mer. Se også http://myroms.org'
+    #Need to add these for the other models as well
+    contributor_name: 'Nils Melsom Kristensen, Harald Engedahl'
+    contributor_role: 'Technical contact, Metadata author'
+    contributor_email: 'nilsmk@met.no, haralde@met.no'
+#
+# Common attributes, the domain extent, id and date created needs replacement
+common:
+    id: "TO REPLACE"
+    naming_authority: "no.met"
+    operational_status: "scientific"
+    iso_topic_category: "oceans"
+    activity_type: "Numerical Simulation"
+    keywords_vocabulary: "GCMDSK:GCMD Science Keywords:https://gcmd.earthdata.nasa.gov/kms/concepts/concept_scheme/sciencekeywords, GEMET:INSPIRE Themes:http://inspire.ec.europa.eu/theme, NORTHEMES:GeoNorge Themes:https://register.geonorge.no/metadata-kodelister/nasjonal-temainndeling"
+    keywords: "GCMDSK:EARTH SCIENCE SERVICES > MODELS > OCEAN GENERAL CIRCULATIONMODELS (OGCM)/REGIONAL OCEAN MODELS, GCMDSK:Earth Science > Oceans > Ocean Temperature  > WATER TEMPERATURE, GCMDSK:Earth Science > Oceans > Salinity/Density > SALINITY, GCMDSK:Earth Science > Oceans > Ocean Circulation > OCEAN CURRENTS, GCMDSK:Earth Science > Oceans > Sea Ice > SEA ICE CONCENTRATION, GEMET:Oceanographic geographical features, NORTHEMES:Vær og klima, NORTHEMES:Kyst og fiskeri"
+    spatial_representation: "grid"
+    geospatial_lat_min: "TO REPLACE"
+    geospatial_lat_max: "TO REPLACE"
+    geospatial_lon_min: "TO REPLACE"
+    geospatial_lon_max: "TO REPLACE"
+    time_coverage_start: "TO REPLACE"
+    time_coverage_end: "TO REPLACE"
+    Conventions: "CF-1.8, ACDD-1.3"
+    source: "Numerical Simulation"
+    processing_level: "Processed"
+    date_created: "TO REPLACE"
+    creator_type: "institution"
+    creator_institution: "Norwegian Meteorological Institute (MET Norway); Institute of Marine Research (IMR)"
+    creator_email: "ocean@met.no"
+    creator_url: "www.met.no; www.hi.no"
+    publisher_type: "institution"
+    publisher_name: "Norwegian Meteorological Institute"
+    publisher_institution: "Norwegian Meteorological Institute"
+    publisher_email: "data-management-group@met.no"
+    publisher_url: "https://www.met.no"
+    project: "Norkyst_v3"
+    license: "https://spdx.org/licenses/CC-BY-4.0 (CC-BY-4.0)"
+
