@@ -10,6 +10,7 @@ fimex_config = os.path.join(script_directory, "config_files/{}/fimex.cfg")
 ncml_input_config = os.path.join(script_directory, "config_files/input_config.ncml") 
 ncml_output_config = os.path.join(script_directory, "config_files/{}/output_config.ncml")
 aggregate_template = os.path.join(script_directory, "config_files/aggregate.ncml")
+thredds_aggregate_template = os.path.join(script_directory, "config_files/thredds_aggregate.ncml")
 
 # These are the target paths for the archived files. 
 # The files are stored both on lustrearkiv and linked to storeB. The latter is exposed to THREDDS.

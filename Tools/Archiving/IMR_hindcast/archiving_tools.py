@@ -21,7 +21,7 @@ def check_subprocesses(processes):
     return True
 
 
-def create_ncml_aggregate(template, ncmlfile_store, files_to_aggregate):
+def create_ncml_aggregate(template, ncmlfile_store, files_to_aggregate, timevar = 'ocean_time'):
     import glob, os 
     from subprocess import Popen, PIPE, call
 
@@ -34,10 +34,10 @@ def create_ncml_aggregate(template, ncmlfile_store, files_to_aggregate):
     ncml_line = '<netcdf location="{}" coordValue="{}"/>\n'
     for files in files_to_aggregate:
         
-        p = Popen(['ncdump', '-v', 'ocean_time', files], stdout=PIPE, stderr = PIPE)
+        p = Popen(['ncdump', '-v', timevar, files], stdout=PIPE, stderr = PIPE)
         output = p.communicate()[0]
 
-        list_with_times = [ n.strip() for n in  output.decode('UTF8').split('data:')[-1].split('ocean_time = ')[-1].replace('\n', '').split(';')[0].split(',')]
+        list_with_times = [ n.strip() for n in  output.decode('UTF8').split('data:')[-1].split('{} = '.format(timevar))[-1].replace('\n', '').split(';')[0].split(',')]
 
         index = ncmlfile.find('</aggregation>')
         
