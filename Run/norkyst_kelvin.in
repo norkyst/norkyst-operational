@@ -107,8 +107,8 @@ GridsInLayer =  1
 ! shared-memory configurations used to determine tile horizontal range
 ! indices (Istr,Iend) and (Jstr,Jend), [1:Ngrids].
 
-      NtileI == 16                           ! I-direction partition
-      NtileJ == 32                           ! J-direction partition
+      NtileI == 64                           ! I-direction partition
+      NtileJ ==  8                           ! J-direction partition
 
 ! Set horizontal and vertical advection schemes for active and inert
 ! tracers. A different advection scheme is allowed for each tracer.
@@ -429,7 +429,7 @@ LtracerSponge == T T                            ! temperature, salinity, inert
 ! origin for tidal forcing, and model reference time for output
 ! NetCDF units attribute.
 
-      DSTART =  20428.00d0                 ! 
+      DSTART =  20475.00d0                  ! 20260122T00Zm60
   TIDE_START =  17167.0d0                  ! days
     TIME_REF =  19700101.0d0               ! yyyymmdd.dd
 
@@ -996,10 +996,10 @@ Dout(iTvdif) == T T     ! temp_vdiff, ...    vertical diffusion
 
 ! PIO library MPI processes set-up:
 
- PIO_IOTASKS =  128 !4                 ! number of I/O tasks to define
-  PIO_STRIDE =  4  !144                 ! stride in the MPI-ran between I/O tasks
+ PIO_IOTASKS =  8 !4                 ! number of I/O tasks to define
+  PIO_STRIDE =  64  !144                 ! stride in the MPI-ran between I/O tasks
     PIO_BASE =  3  !20                 ! offset for the first I/O task
-  PIO_AGGREG =  32 !1                ! number of MPI-aggregators to use
+  PIO_AGGREG =  64 !1                ! number of MPI-aggregators to use
 
 ! PIO library rearranger methods for moving data between computational and I/O
 ! processes:
@@ -1007,7 +1007,7 @@ Dout(iTvdif) == T T     ! temp_vdiff, ...    vertical diffusion
 !   [1] Box rearrangement
 !   [2] Subset rearrangement
 
-   PIO_REARR =  2
+   PIO_REARR =  1
 
 ! PIO library rearranger flag for MPI communications between computational
 ! and I/O processes:
@@ -1015,7 +1015,7 @@ Dout(iTvdif) == T T     ! temp_vdiff, ...    vertical diffusion
 !   [0] Point-to-Point (low-level communications)
 !   [1] Collective (high-level grouped communications)
 
-PIO_REARRCOM =  1
+PIO_REARRCOM =  0
 
 ! PIO library rearranger flow control direction flag for MPI communications
 ! between computational and I/O processes:
@@ -1043,7 +1043,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
   NC_SHUFFLE =  0                 ! if non-zero, turn on shuffle filter
   NC_DEFLATE =  0                 ! if non-zero, turn on deflate filter
-   NC_DLEVEL =  3                 ! deflate level [0-9]
+   NC_DLEVEL =  0                 ! deflate level [0-9]
 
 ! Input grid extraction flag and input extraction grid geometry
 ! NetCDF filename. They are used to extract a history solution at
@@ -1066,11 +1066,11 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
 ! Input NetCDF file names, [1:Ngrids].
      GRDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/static_input/norkyst_grd_v31.nc
-     ININAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_ini_800_20251206T00Zm00.nc 
+     ININAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_ini_800_20260122T00Zm00.nc 
      ITLNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_itl.nc
      IRPNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_irp.nc
      IADNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_iad.nc
-     FWDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_fwd_20251206T00Zm00.nc
+     FWDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_fwd_20260122T00Zm00.nc
      ADSNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_ads.nc
 
 ! Input adjoint forcing NetCDF filenames for computing observations
@@ -1108,7 +1108,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
     NBCFILES == 1                          ! number of boundary files
 
-      BRYNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_bry_20251206T00Zm00.nc
+      BRYNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_bry_20260122T00Zm00.nc
 
 ! Input climatology file names. The USER has the option to separate the
 ! climatology variables into individual NetCDF files (NCLMFILES > 1),
@@ -1120,7 +1120,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
    NCLMFILES == 1                          ! number of climatology files
 
-   CLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_clm_20251206T00Zm00.nc
+   CLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_clm_20260122T00Zm00.nc
 
 
 ! Input climatology nudging coefficients file name.
@@ -1155,21 +1155,21 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
      NFFILES == 1                          ! number of unique forcing files
 
-     FRCNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_atm_20251206T00Zm00.nc
+     FRCNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_atm_20260122T00Zm00.nc
 
 ! Output NetCDF file names, [1:Ngrids].
 
      DAINAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_dai.nc
-     GSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_gst_20251206T00Zm00.nc
-     RSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_rst_800_20251206T00Zm00.nc 
-     HISNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_his_800_20251206T00Zm00.nc 
+     GSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_gst_20260122T00Zm00.nc
+     RSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_rst_800_20260122T00Zm00.nc 
+     HISNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_his_800_20260122T00Zm00.nc 
      XTRNAME == roms_xtr.nc
-     QCKNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_qck_800_20251206T00Zm00.nc 
+     QCKNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_qck_800_20260122T00Zm00.nc 
      TLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_tlm.nc
      TLFNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_tlf.nc
      ADJNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_adj.nc
      HARNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_har.nc
-     AVGNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_avg_800_20251206T00Zm00.nc 
+     AVGNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_avg_800_20260122T00Zm00.nc 
      HARNAME == roms_har.nc
      DIANAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_dia.nc
      STANAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_sta.nc
