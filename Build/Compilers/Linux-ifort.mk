@@ -37,15 +37,14 @@
 # First the defaults
 #
                FC := ifort
-           FFLAGS :=  -mcmodel=large
+           FFLAGS :=  -mcmodel=large -O3
 #	   FFLAGS := -O3 -mcmodel=large -ip
-           FFLAGS += 
+#           FFLAGS += -fp-model precise -heap-arrays -ip -O3 -traceback -check uninit 
        FIXEDFLAGS := 
         FREEFLAGS := 
               CPP := /usr/bin/cpp
-#              CPP := /software/sse2/tetralith_el9/easybuild/pure/software/GCCcore/12.3.0/bin/cpp
-#         CPPFLAGS := -P -traditional -O3      
-         CPPFLAGS := -P -traditional 
+         CPPFLAGS := -P -traditional -O3      
+#         CPPFLAGS := -P -traditional 
 	   INCDIR := 
             SLIBS := 
             ULIBS :=

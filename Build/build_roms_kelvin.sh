@@ -186,8 +186,7 @@ export     MY_PROJECT_DIR=${MY_ROOT_DIR}
 # This script allows for differing paths to the code and inputs on other
 # computers.
 
-export       MY_ROMS_SRC=/home/${USER}/sea/ROMS/roms_src/roms-4.3
-#export       MY_ROMS_SRC=/home/${USER}/sea/ROMS/roms_src/roms-3.9
+export       MY_ROMS_SRC=/home/${USER}/sea/ROMS/roms_src/roms-4.3_develop
 
 # Set path of the directory containing makefile configuration (*.mk) files.
 # The user has the option to specify a customized version of these files
@@ -212,7 +211,11 @@ export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DGLS_MIXING"
 export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DREDUCE_ALLGATHER"
 export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DCOLLECT_ALLREDUCE"
 export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DEXPLICIT_ATMRADIATION"
-#export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DNESTING"
+
+# export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DNESTING"
+# export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DSINGLE_PRECISION"
+# export      MY_CPP_FLAGS="${MY_CPP_FLAGS} -DREDUCE_ALLREDUCE"
+
 
 if [ $pio_lib -eq 1 ]; then
   export     MY_CPP_FLAGS="${MY_CPP_FLAGS} -DPIO_LIB"
@@ -234,8 +237,8 @@ fi
 
 #export        USE_OpenMP=on            # shared-memory parallelism
 
- export              FORT=ifort
-#export              FORT=gfortran
+# export              FORT=ifort
+export              FORT=gfortran
 #export              FORT=pgi
 
 if [ $g_flags -eq 1 ]; then
