@@ -74,7 +74,6 @@
 ! first so all information arrays can be initialized properly.
 
      VARNAME = /nobackup/prod1/met_hi/run/norkyst_v3/static_input/norkyst_varinfo.yaml
-!     VARNAME = /nobackup/prod1/met_hi/run/norkyst_v3/static_input/norkyst_varinfo.dat
 
 ! Number of nested grids.
 
@@ -107,8 +106,8 @@ GridsInLayer =  1
 ! shared-memory configurations used to determine tile horizontal range
 ! indices (Istr,Iend) and (Jstr,Jend), [1:Ngrids].
 
-      NtileI == 64                           ! I-direction partition
-      NtileJ ==  8                           ! J-direction partition
+      NtileI == 32                               ! I-direction partition
+      NtileJ == 16                           ! J-direction partition
 
 ! Set horizontal and vertical advection schemes for active and inert
 ! tracers. A different advection scheme is allowed for each tracer.
@@ -222,7 +221,7 @@ ad_VolCons(north) ==  F                            ! northern boundary
 
 ! Time-Stepping parameters.
 
-      NTIMES == 2160.0
+      NTIMES == 10800.0
           DT == 40.0d0
      NDTFAST == 20
 
@@ -252,25 +251,23 @@ ad_VolCons(north) ==  F                            ! northern boundary
 
        NRREC == 0
    LcycleRST == F
-        NRST == 540
+        NRST == 540.0 ! daily restart files
         NSTA == 0
         NFLT == 1
-       NINFO == 45
+       NINFO == 90.0
 
 ! Output history, quicksave, average, and diagnostic files parameters.
 
      LDEFOUT == T
-        NHIS == 90
-     NDEFHIS == 2160
-        NXTR == 0
-     NDEFXTR == 0
-        NQCK == 0
+        NHIS == 90.0
+     NDEFHIS == 90.0
+        NQCK == 90.0
      NDEFQCK == 0
       NTSAVG == 1
-        NAVG == 0
+        NAVG == 2160.0
      NDEFAVG == 0
       NTSDIA == 1
-        NDIA == 0
+        NDIA == 72
      NDEFDIA == 0
 
 ! Output tangent linear and adjoint models parameters.
@@ -429,14 +426,14 @@ LtracerSponge == T T                            ! temperature, salinity, inert
 ! origin for tidal forcing, and model reference time for output
 ! NetCDF units attribute.
 
-      DSTART =  20475.00d0                  ! 20260122T00Zm60
+      DSTART =  20529.00d0                  ! 20260317T00Zm00
   TIDE_START =  17167.0d0                  ! days
     TIME_REF =  19700101.0d0               ! yyyymmdd.dd
 
 ! Nudging/relaxation time scales, inverse scales will be computed
 ! internally, [1:Ngrids].
 
-       TNUDG == 2*15.0d0                    ! days
+       TNUDG == 2*15.0d0                   ! days
        ZNUDG == 0.0d0                      ! days
       M2NUDG == 0.0d0                      ! days
       M3NUDG == 15.0d0                      ! days
@@ -628,8 +625,8 @@ Hout(idPair) == F       ! Pair               surface air pressure
 Hout(idTair) == F       ! Tair               surface air temperature
 Hout(idUair) == T       ! Uwind              surface U-wind
 Hout(idVair) == T       ! Vwind              surface V-wind
-Hout(idUaiE) == T       ! Uwind_eastward     surface Eastward  U-wind
-Hout(idVaiN) == T       ! Vwind_northward    surface Northward V-wind
+Hout(idUaiE) == F       ! Uwind_eastward     surface Eastward  U-wind
+Hout(idVaiN) == F       ! Vwind_northward    surface Northward V-wind
 
 Hout(idTsur) == F F     ! shflux, ssflux     surface net heat and salt flux
 Hout(idLhea) == F       ! latent             latent heat flux
@@ -1066,11 +1063,11 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
 ! Input NetCDF file names, [1:Ngrids].
      GRDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/static_input/norkyst_grd_v31.nc
-     ININAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_ini_800_20260122T00Zm00.nc 
+     ININAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_ini_800_20260317T00Zm00.nc
      ITLNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_itl.nc
      IRPNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_irp.nc
      IADNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_iad.nc
-     FWDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_fwd_20260122T00Zm00.nc
+     FWDNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_fwd_20260317T00Zm00.nc
      ADSNAME == /nobackup/prod1/met_hi/run/norkyst_v3/ocean_ads.nc
 
 ! Input adjoint forcing NetCDF filenames for computing observations
@@ -1096,7 +1093,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 ! NetCDF file is special and complex. It is currently generated using
 ! the script "matlab/grid/contact.m" from the Matlab repository.
 
-     NGCNAME =  contact.nc
+     NGCNAME =  roms_ngc.nc
 
 ! Input lateral boundary conditions file names. The USER has the option
 ! to separate the required lateral boundary variables into individual
@@ -1108,7 +1105,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
     NBCFILES == 1                          ! number of boundary files
 
-      BRYNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_bry_20260122T00Zm00.nc
+      BRYNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_bry_20260317T00Zm00.nc
 
 ! Input climatology file names. The USER has the option to separate the
 ! climatology variables into individual NetCDF files (NCLMFILES > 1),
@@ -1120,7 +1117,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
    NCLMFILES == 1                          ! number of climatology files
 
-   CLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_clm_20260122T00Zm00.nc
+   CLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_clm_20260317T00Zm00.nc
 
 
 ! Input climatology nudging coefficients file name.
@@ -1129,7 +1126,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
 ! Input Sources/Sinks forcing (like river runoff) file name.
 
-     SSFNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_river_800_nve_glofas.nc  
+     SSFNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_river_800_nve_glofas.nc 
 
 ! Input tidal forcing file name.
 
@@ -1155,29 +1152,28 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
      NFFILES == 1                          ! number of unique forcing files
 
-     FRCNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_atm_20260122T00Zm00.nc
+     FRCNAME == /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_atm_20260317T00Zm00.nc
 
 ! Output NetCDF file names, [1:Ngrids].
+     XTRNAME == roms_xtr.nc
 
      DAINAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_dai.nc
-     GSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_gst_20260122T00Zm00.nc
-     RSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_rst_800_20260122T00Zm00.nc 
-     HISNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_his_800_20260122T00Zm00.nc 
-     XTRNAME == roms_xtr.nc
-     QCKNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_qck_800_20260122T00Zm00.nc 
+     GSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_gst_20260317T00Zm00.nc
+     RSTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_rst_800_20260317T00Zm00.nc
+     HISNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_his_800_20260317T00Zm00.nc
+     QCKNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_qck_800_20260317T00Zm00.nc
      TLMNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_tlm.nc
      TLFNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_tlf.nc
      ADJNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_adj.nc
      HARNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_har.nc
-     AVGNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_avg_800_20260122T00Zm00.nc 
-     HARNAME == roms_har.nc
+     AVGNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/norkyst_avg_800_20260317T00Zm00.nc
      DIANAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_dia.nc
      STANAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_sta.nc
      FLTNAME == /nobackup/prod1/met_hi/run/norkyst_v3/output/m00/roms_flt.nc
 
 ! Input ASCII parameter filenames.
 
-     APARNAM =  /nobackup/prod1/met_hi/run/norkyst_v3/static_input/nk_4dvar.in
+     APARNAM =  /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/nk_4dvar.in
      SPOSNAM =  /nobackup/prod1/met_hi/run/norkyst_v3/input/m00/norkyst_stations.in
      FPOSNAM =  floats.in
      BPARNAM =  bio_Fennel.in
