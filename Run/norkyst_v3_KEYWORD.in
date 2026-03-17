@@ -989,7 +989,7 @@ Dout(iTvdif) == T T     ! temp_vdiff, ...    vertical diffusion
 !   [3] parallel read and serial write of NetCDF4/HDF5
 !   [4] parallel read and write of NETCDF4/HDF5
 
-  PIO_METHOD =  1 ! raskest: 1
+  PIO_METHOD =  3 ! raskest: 1
 
 ! PIO library MPI processes set-up:
 
