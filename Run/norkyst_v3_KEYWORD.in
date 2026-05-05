@@ -73,7 +73,7 @@
 ! Input variable information file name.  This file needs to be processed
 ! first so all information arrays can be initialized properly.
 
-     VARNAME = SETRUNDIR/static_input/norkyst_varinfo.yaml
+     VARNAME = VARINFOFILE
 
 ! Number of nested grids.
 
@@ -221,8 +221,8 @@ ad_VolCons(north) ==  F                            ! northern boundary
 
 ! Time-Stepping parameters.
 
-      NTIMES == SETNTIMES
-          DT == SETDT.0d0
+      NTIMES == RUNLENGTH
+          DT == DTINPUT.0d0
      NDTFAST == 20
 
 ! Number of timesteps for computing observation impacts during the
@@ -249,23 +249,23 @@ ad_VolCons(north) ==  F                            ! northern boundary
 
 ! Input/Output parameters.
 
-       NRREC == 0
+       NRREC == COLDORHOT
    LcycleRST == F
-        NRST == SETNRST ! daily restart files
+        NRST == OUTPUTRST ! daily restart files
         NSTA == 0
         NFLT == 1
-       NINFO == SETNHIS
+       NINFO == OUTPUTINF
 
 ! Output history, quicksave, average, and diagnostic files parameters.
 
      LDEFOUT == T
-        NHIS == SETNHIS
-     NDEFHIS == SETNDEFHIS
-        NQCK == SETNQCK
-     NDEFQCK == 0
+        NHIS == OUTPUTHIS
+     NDEFHIS == DELTAHIS
+        NQCK == OUTPUTQCK
+     NDEFQCK == DELTAQCK
       NTSAVG == 1
-        NAVG == SETNAVG
-     NDEFAVG == 0
+        NAVG == OUTPUTAVG
+     NDEFAVG == DELTAAVG
       NTSDIA == 1
         NDIA == 72
      NDEFDIA == 0
@@ -273,10 +273,10 @@ ad_VolCons(north) ==  F                            ! northern boundary
 ! Output tangent linear and adjoint models parameters.
 
    LcycleTLM == F
-        NTLM == 72
+        NTLM == OUTPUTHIS
      NDEFTLM == 0
    LcycleADJ == F
-        NADJ == 72
+        NADJ == RUNLENGTH
      NDEFADJ == 0
         NSFF == 72
         NOBC == 72
@@ -426,17 +426,17 @@ LtracerSponge == T T                            ! temperature, salinity, inert
 ! origin for tidal forcing, and model reference time for output
 ! NetCDF units attribute.
 
-      DSTART =  SETDSTART                  ! SETDTG
-  TIDE_START =  17167.0d0                  ! days
-    TIME_REF =  19700101.0d0               ! yyyymmdd.dd
+      DSTART =  DSTARTINPUT                  ! SETDTG
+  TIDE_START =  TIDESTARTINPUT.0d0                  ! days
+    TIME_REF =  REFINPUT.0d0               ! yyyymmdd.dd
 
 ! Nudging/relaxation time scales, inverse scales will be computed
 ! internally, [1:Ngrids].
 
-       TNUDG == 2*15.0d0                   ! days
+       TNUDG == 2*NUDGETIMESCALE.0d0                   ! days
        ZNUDG == 0.0d0                      ! days
       M2NUDG == 0.0d0                      ! days
-      M3NUDG == 15.0d0                      ! days
+      M3NUDG == 0.0d0                      ! days
 
 ! Factor between passive (outflow) and active (inflow) open boundary
 ! conditions, [1:Ngrids]. If OBCFAC > 1, nudging on inflow is stronger
@@ -1063,11 +1063,11 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
 ! Input NetCDF file names, [1:Ngrids].
      GRDNAME == GRIDFILE
-     ININAME == SETDATADIR/norkyst_ini_800_SETDTG.nc
+     ININAME == INIFILE
      ITLNAME == SETRUNDIR/ocean_itl.nc
      IRPNAME == SETRUNDIR/ocean_irp.nc
      IADNAME == SETRUNDIR/ocean_iad.nc
-     FWDNAME == SETRUNDIR/ocean_fwd_SETDTG.nc
+     FWDNAME == SETRUNDIR/ocean_fwd.nc
      ADSNAME == SETRUNDIR/ocean_ads.nc
 
 ! Input adjoint forcing NetCDF filenames for computing observations
@@ -1105,7 +1105,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
     NBCFILES == 1                          ! number of boundary files
 
-      BRYNAME == SETDATADIR/norkyst_bry_BRYDTG.nc
+      BRYNAME == BRYPATH
 
 ! Input climatology file names. The USER has the option to separate the
 ! climatology variables into individual NetCDF files (NCLMFILES > 1),
@@ -1117,7 +1117,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
    NCLMFILES == 1                          ! number of climatology files
 
-   CLMNAME == SETDATADIR/norkyst_clm_BRYDTG.nc
+   CLMNAME == CLMPATH
 
 
 ! Input climatology nudging coefficients file name.
@@ -1126,7 +1126,7 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
 ! Input Sources/Sinks forcing (like river runoff) file name.
 
-     SSFNAME == SETDATADIR/RIVERFILE 
+     SSFNAME == RIVERFILE 
 
 ! Input tidal forcing file name.
 
@@ -1152,29 +1152,28 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
 
      NFFILES == 1                          ! number of unique forcing files
 
-     FRCNAME == SETDATADIR/norkyst_atm_ATMDTG.nc
+     FRCNAME == ATMPATH
 
 ! Output NetCDF file names, [1:Ngrids].
-     XTRNAME == roms_xtr.nc
-
-     DAINAME == SETETCDIR/roms_dai.nc
-     GSTNAME == SETETCDIR/norkyst_gst_SETDTG.nc
-     RSTNAME == SETETCDIR/norkyst_rst_800_SETDTG.nc
-     HISNAME == SETETCDIR/norkyst_his_800_SETDTG.nc
-     QCKNAME == SETETCDIR/norkyst_qck_800_SETDTG.nc
-     TLMNAME == SETETCDIR/roms_tlm.nc
-     TLFNAME == SETETCDIR/roms_tlf.nc
-     ADJNAME == SETETCDIR/roms_adj.nc
-     HARNAME == SETETCDIR/roms_har.nc
-     AVGNAME == SETETCDIR/norkyst_avg_800_SETDTG.nc
-     DIANAME == SETETCDIR/roms_dia.nc
-     STANAME == SETETCDIR/roms_sta.nc
-     FLTNAME == SETETCDIR/roms_flt.nc
+     XTRNAME == SETOUTDIR/roms_xtr.nc
+     DAINAME == SETOUTDIR/roms_dai.nc
+     GSTNAME == SETOUTDIR/norkyst_gst.nc
+     RSTNAME == RSTFILE
+     HISNAME == HISFILE
+     QCKNAME == QCKFILE
+     TLMNAME == SETOUTDIR/roms_tlm.nc
+     TLFNAME == SETOUTDIR/roms_tlf.nc
+     ADJNAME == SETOUTDIR/roms_adj.nc
+     HARNAME == SETOUTDIR/roms_har.nc
+     AVGNAME == AVGFILE
+     DIANAME == SETOUTDIR/roms_dia.nc
+     STANAME == SETOUTDIR/roms_sta.nc
+     FLTNAME == SETOUTDIR/roms_flt.nc
 
 ! Input ASCII parameter filenames.
 
-     APARNAM =  SETDATADIR/nk_4dvar.in
-     SPOSNAM =  SETDATADIR/norkyst_stations.in
+     APARNAM =  ASSIMINPUT
+     SPOSNAM =  STATIONINPUT
      FPOSNAM =  floats.in
      BPARNAM =  bio_Fennel.in
      SPARNAM =  sediment.in
