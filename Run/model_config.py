@@ -27,9 +27,6 @@ def get_config( storage='DATADIR' ):
 
     config['nudging_length']              = 24   # hours
     config['nudging_time_scale']          =  3   # days
-#    config['nudging_member']              = '00' # primary nudging member, use to set atm, clm, bry roms.in settings
-#    config['additional_nudging_members']  = ['60']  # additional nudging members, to which the new rst files are copied 
-    #config['additional_nudging_members']  = None  # additional nudging members, to which the new rst files are copied 
 
     config['control_member'] = '00' #
 
