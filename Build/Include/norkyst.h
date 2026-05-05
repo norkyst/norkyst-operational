@@ -58,6 +58,7 @@
 #define ANA_BSFLUX         /* analytical bottom salinity flux */
 #define ANA_BTFLUX         /* analytical bottom temperature flux */
 #define ANA_SRFLUX        /* analytical surface shortwave radiation flux */
+#define WIND_MINUS_CURRENT  /* use if compute effective wind by removing current */
 
 #if defined DUMMY_WEATHER || defined PGETESTS
 # define ANA_SMFLUX        /* analytical surface momentum stress */
@@ -69,7 +70,6 @@
 # define LIMIT_STFLX_COOLING /* Suppress further cooling if SST is at freezing point */
 # define ATM_PRESS          /* use to impose atmospheric pressure onto sea surface */
 # define SOLAR_SOURCE       /* define solar radiation source term */
-# undef WIND_MINUS_CURRENT /* use if compute effective wind by removing current */
 # define EMINUSP           /* turn ON internal calculation of E-P */
 # define ALBEDO            /* use albedo equation for shortwave radiation */
 # define LONGWAVE          /* Compute net longwave radiation internally */
