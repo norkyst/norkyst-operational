@@ -76,6 +76,18 @@ def main(runstart, member='00', nested=False,
         print('hpc datadir   ',hpcdatadir)
         print('hpc outputdir ',hpcoutdir)
 
+
+
+
+        if member == '60':
+            riverfile = os.path.join(hpcdatadir, configvars['riverfile'].replace('.nc', '_preop.nc'))
+        else:
+            riverfile = os.path.join(hpcdatadir, configvars['riverfile'])
+
+
+
+
+
         keywords = { }
 
         keywords.update({
@@ -101,7 +113,7 @@ def main(runstart, member='00', nested=False,
             'SETRUNDIR'      :   hpcrundir, \
             'SETOUTDIR'      :   hpcoutdir, \
 
-            'RIVERFILE'      :   os.path.join(hpcdatadir, configvars['riverfile']), \
+            'RIVERFILE'      :   riverfile, \
             'INIFILE'        :   os.path.join(hpcdatadir,'norkyst_ini_800_SETDTG.nc'), \
             'BRYPATH'        :   os.path.join(hpcdatadir,'norkyst_bry_BRYDTG.nc'), \
             'CLMPATH'        :   os.path.join(hpcdatadir,'norkyst_clm_BRYDTG.nc'), \
