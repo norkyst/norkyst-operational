@@ -3,8 +3,6 @@ Local repository for the operational implementation of Norkyst ocean model forec
 
 
 ## Support
-magnes@met.no
-nilsmk@met.no
 
 ## Project status
 Ongoing
