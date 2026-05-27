@@ -1,5 +1,3 @@
 Build_romsM/
-__pycache__/
+Run/__pycache__/
 romsM*
-*.nc*
-*~
